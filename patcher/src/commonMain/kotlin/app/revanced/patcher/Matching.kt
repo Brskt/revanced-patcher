@@ -1130,8 +1130,8 @@ internal val primitiveTypes = setOf("V", "Z", "B", "S", "C", "I", "J", "F", "D")
 // Returns a comparer function based on the format of a type descriptor string.
 private fun String.typeComparer(): String.(String) -> Boolean = when {
     this in primitiveTypes -> String::equals
-    startsWith("L") && endsWith(";") -> String::equals
-    startsWith("L") -> String::startsWith
+    startsWith("L") && endsWith(";") && contains("/") -> String::equals
+    startsWith("L") && contains("/") -> String::startsWith
     endsWith(";") -> String::endsWith
     else -> String::contains
 }
